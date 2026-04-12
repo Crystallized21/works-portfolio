@@ -11,11 +11,13 @@
     "generate payload types": "payload generate:types"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@payloadcms/db-postgres": "^3.82.1",
     "@payloadcms/next": "^3.82.1",
     "@payloadcms/richtext-lexical": "^3.82.1",
     "@payloadcms/storage-s3": "^3.82.1",
     "graphql": "^16.13.2",
+    "gsap": "^3.14.2",
     "next": "16.2.3",
     "payload": "^3.82.1",
     "react": "19.2.4",
