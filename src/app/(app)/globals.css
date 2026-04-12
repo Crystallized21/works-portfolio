@@ -16,6 +16,8 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+
+      --neon-purple: #7300ff;
   }
 }
 
