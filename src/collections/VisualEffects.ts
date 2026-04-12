@@ -1,5 +1,5 @@
 import { CollectionConfig } from 'payload'
-import { TextContent, ShaderCode, MediaDisplay, MathFormula, Callout } from './Blocks'
+import { Callout, MathFormula, MediaDisplay, ShaderCode, TextContent } from './Blocks'
 
 export const VisualEffects: CollectionConfig = {
   slug: 'visualEffects',
@@ -38,7 +38,13 @@ export const VisualEffects: CollectionConfig = {
             { label: 'UI/HUD VFX', value: 'ui' },
             { label: 'Stylized/Toon', value: 'stylized' },
           ],
-          admin: { width: '50%' },
+          admin: {
+            width: '50%'
+          },
+        },
+        {
+          name: 'publishedDate',
+          type: 'date',
         },
       ],
     },
@@ -68,7 +74,7 @@ export const VisualEffects: CollectionConfig = {
       type: 'text',
       admin: { position: 'sidebar' },
       hooks: {
-        beforeValidate: [({ value, data }) => value || data?.name?.toLowerCase().replace(/ /g, '-')],
+        beforeValidate: [( { value, data } ) => value || data?.name?.toLowerCase().replace(/ /g, '-')],
       },
     },
   ],
