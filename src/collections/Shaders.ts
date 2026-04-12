@@ -10,7 +10,18 @@ export const Shaders: CollectionConfig = {
     },
   },
   fields: [
-    { name: 'title', type: 'text', required: true },
+    {
+      name: 'title',
+      type: 'text',
+      required: true
+    },
+    {
+      name: 'description',
+      type: 'textarea',
+      admin: {
+        description: 'A short description of the effect, to be shown in lists and previews.',
+      },
+    },
     {
       type: 'row',
       fields: [

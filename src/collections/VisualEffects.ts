@@ -14,6 +14,13 @@ export const VisualEffects: CollectionConfig = {
       required: true,
     },
     {
+      name: 'description',
+      type: 'textarea',
+      admin: {
+        description: 'A short description of the effect, to be shown in lists and previews.',
+      },
+    },
+    {
       type: 'row',
       fields: [
         {
