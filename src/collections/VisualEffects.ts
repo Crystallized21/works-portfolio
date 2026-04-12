@@ -1,0 +1,68 @@
+import { CollectionConfig } from 'payload'
+import { TextContent, ShaderCode, MediaDisplay, MathFormula, Callout } from './Blocks'
+
+export const VisualEffects: CollectionConfig = {
+  slug: 'visualEffects',
+  admin: {
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'visualEffectType'],
+  },
+  fields: [
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'unityVersion',
+          type: 'text',
+          required: true,
+          admin: { width: '50%' },
+        },
+        {
+          name: 'visualEffectType',
+          type: 'select',
+          options: [
+            { label: 'Environment Effect', value: 'environment' },
+            { label: 'Combat/Ability', value: 'combat' },
+            { label: 'UI/HUD VFX', value: 'ui' },
+            { label: 'Stylized/Toon', value: 'stylized' },
+          ],
+          admin: { width: '50%' },
+        },
+      ],
+    },
+    {
+      name: 'usedShaders',
+      type: 'relationship',
+      relationTo: 'shaders',
+      hasMany: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Select the custom shaders that power this effect.',
+      },
+    },
+    {
+      name: 'heroLoop',
+      type: 'upload',
+      relationTo: 'media',
+      required: true,
+    },
+    {
+      name: 'layout',
+      type: 'blocks',
+      blocks: [TextContent, ShaderCode, MediaDisplay, MathFormula, Callout],
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      admin: { position: 'sidebar' },
+      hooks: {
+        beforeValidate: [({ value, data }) => value || data?.name?.toLowerCase().replace(/ /g, '-')],
+      },
+    },
+  ],
+}

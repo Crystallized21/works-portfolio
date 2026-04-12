@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     shaders: Shader;
+    visualEffects: VisualEffect;
     media: Media;
     'payload-kv': PayloadKv;
     users: User;
@@ -78,6 +79,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     shaders: ShadersSelect<false> | ShadersSelect<true>;
+    visualEffects: VisualEffectsSelect<false> | VisualEffectsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -235,6 +237,79 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visualEffects".
+ */
+export interface VisualEffect {
+  id: number;
+  name: string;
+  unityVersion: string;
+  visualEffectType?: ('environment' | 'combat' | 'ui' | 'stylized') | null;
+  /**
+   * Select the custom shaders that power this effect.
+   */
+  usedShaders?: (number | Shader)[] | null;
+  heroLoop: number | Media;
+  layout?:
+    | (
+        | {
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'textContent';
+          }
+        | {
+            fileName?: string | null;
+            language: 'glsl' | 'hlsl' | 'csharp' | 'cpp' | 'javascript' | 'typescript' | 'wgsl' | 'text';
+            code?: string | null;
+            caption?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'shaderCode';
+          }
+        | {
+            type?: ('single' | 'split') | null;
+            primaryMedia: number | Media;
+            secondaryMedia?: (number | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mediaDisplay';
+          }
+        | {
+            formula?: string | null;
+            explanation?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mathFormula';
+          }
+        | {
+            type?: ('note' | 'warning' | 'perf') | null;
+            message: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'callout';
+          }
+      )[]
+    | null;
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -285,6 +360,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'shaders';
         value: number | Shader;
+      } | null)
+    | ({
+        relationTo: 'visualEffects';
+        value: number | VisualEffect;
       } | null)
     | ({
         relationTo: 'media';
@@ -345,6 +424,66 @@ export interface ShadersSelect<T extends boolean = true> {
   unityVersion?: T;
   publishedDate?: T;
   thumbnail?: T;
+  layout?:
+    | T
+    | {
+        textContent?:
+          | T
+          | {
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        shaderCode?:
+          | T
+          | {
+              fileName?: T;
+              language?: T;
+              code?: T;
+              caption?: T;
+              id?: T;
+              blockName?: T;
+            };
+        mediaDisplay?:
+          | T
+          | {
+              type?: T;
+              primaryMedia?: T;
+              secondaryMedia?: T;
+              id?: T;
+              blockName?: T;
+            };
+        mathFormula?:
+          | T
+          | {
+              formula?: T;
+              explanation?: T;
+              id?: T;
+              blockName?: T;
+            };
+        callout?:
+          | T
+          | {
+              type?: T;
+              message?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visualEffects_select".
+ */
+export interface VisualEffectsSelect<T extends boolean = true> {
+  name?: T;
+  unityVersion?: T;
+  visualEffectType?: T;
+  usedShaders?: T;
+  heroLoop?: T;
   layout?:
     | T
     | {

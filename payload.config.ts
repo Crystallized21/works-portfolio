@@ -6,10 +6,12 @@ import { s3Storage } from '@payloadcms/storage-s3'
 import { buildConfig } from 'payload'
 import { Shaders } from "@/collections/Shaders";
 import { Media } from "@/collections/Media";
+import { VisualEffects } from "@/collections/VisualEffects";
 
 export default buildConfig({
   collections: [
     Shaders,
+    VisualEffects,
     Media,
   ],
   admin: {
