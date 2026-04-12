@@ -6,7 +6,7 @@ import { BlogButton } from "@/components/common/buttons/BlogButton";
 
 export const NavigationBar = () => {
   return (
-    <div className="flex flex-row items-center gap-4 mb-4 justify-between">
+    <div className="flex flex-row items-center px-8 gap-4 mb-4">
       <TextLogo/>
 
       <span
@@ -16,7 +16,7 @@ export const NavigationBar = () => {
         /
       </span>
 
-      <div className="pt-2">
+      <div className="pt-2 flex items-center gap-2">
         <Link href="/shaders">
           <ShaderButton/>
         </Link>

@@ -1,11 +1,7 @@
-import { NavigationBar } from "@/components/common/NavigationBar";
-
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col items-start ml-8">
-      <NavigationBar/>
-
-      <p className="text-lg">
+      <p className="text-lg mb-4">
         Welcome to my area of learning. You can think of this as a "blog" documentating my learning on shaders, VFX or
         whatever technical artist things related.
         <br/>
@@ -16,6 +12,7 @@ export default function Home() {
         me to learn more about games but also help others who are interested in learning about these topics.
       </p>
 
+      <h1 className="text-4xl font-bold">Recent Posts</h1>
       {/* payload stuff here */}
     </div>
   );
