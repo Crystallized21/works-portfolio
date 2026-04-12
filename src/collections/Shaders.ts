@@ -16,8 +16,8 @@ export const Shaders: CollectionConfig = {
       fields: [
         {
           name: 'unityVersion',
-          type: 'select',
-          options: ['Unity 6', 'URP', 'HDRP']
+          type: 'text',
+          required: true,
         },
         {
           name: 'publishedDate',

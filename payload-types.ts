@@ -126,7 +126,7 @@ export interface UserAuthOperations {
 export interface Shader {
   id: number;
   title: string;
-  unityVersion?: ('Unity 6' | 'URP' | 'HDRP') | null;
+  unityVersion: string;
   publishedDate?: string | null;
   thumbnail: number | Media;
   layout?:
