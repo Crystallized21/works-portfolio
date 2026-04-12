@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { RecentPostsCards } from "@/components/posts/RecentPostCards";
+
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col items-start ml-8">
@@ -13,6 +16,10 @@ export default function Home() {
       </p>
 
       <h1 className="text-4xl font-bold">Recent Posts</h1>
+      
+      <Suspense>
+        <RecentPostsCards/>
+      </Suspense>
       {/* payload stuff here */}
     </div>
   );

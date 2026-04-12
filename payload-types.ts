@@ -128,6 +128,10 @@ export interface UserAuthOperations {
 export interface Shader {
   id: number;
   title: string;
+  /**
+   * A short description of the effect, to be shown in lists and previews.
+   */
+  description?: string | null;
   unityVersion: string;
   publishedDate?: string | null;
   thumbnail: number | Media;
@@ -242,8 +246,13 @@ export interface Media {
 export interface VisualEffect {
   id: number;
   name: string;
+  /**
+   * A short description of the effect, to be shown in lists and previews.
+   */
+  description?: string | null;
   unityVersion: string;
   visualEffectType?: ('environment' | 'combat' | 'ui' | 'stylized') | null;
+  publishedDate?: string | null;
   /**
    * Select the custom shaders that power this effect.
    */
@@ -421,6 +430,7 @@ export interface PayloadMigration {
  */
 export interface ShadersSelect<T extends boolean = true> {
   title?: T;
+  description?: T;
   unityVersion?: T;
   publishedDate?: T;
   thumbnail?: T;
@@ -480,8 +490,10 @@ export interface ShadersSelect<T extends boolean = true> {
  */
 export interface VisualEffectsSelect<T extends boolean = true> {
   name?: T;
+  description?: T;
   unityVersion?: T;
   visualEffectType?: T;
+  publishedDate?: T;
   usedShaders?: T;
   heroLoop?: T;
   layout?:
