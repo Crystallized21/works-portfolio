@@ -7,6 +7,15 @@ import { Shaders } from "@/collections/Shaders";
 import { Media } from "@/collections/Media";
 
 export default buildConfig({
+  admin: {
+    livePreview: {
+      url: "http://localhost:3000",
+      collections: [
+        'shaders'
+      ]
+    }
+  },
+
   // If you'd like to use Rich Text, pass your editor here
   editor: lexicalEditor(),
 

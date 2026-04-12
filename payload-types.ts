@@ -126,24 +126,65 @@ export interface UserAuthOperations {
 export interface Shader {
   id: number;
   title: string;
-  unityVersion?: ('Unity 6' | 'URP' | 'HDRP' | 'Built-in') | null;
-  shaderCode?: string | null;
+  unityVersion?: ('Unity 6' | 'URP' | 'HDRP') | null;
+  publishedDate?: string | null;
   thumbnail: number | Media;
-  content?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+  layout?:
+    | (
+        | {
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'textContent';
+          }
+        | {
+            fileName?: string | null;
+            language: 'glsl' | 'hlsl' | 'csharp' | 'cpp' | 'javascript' | 'typescript' | 'wgsl' | 'text';
+            code?: string | null;
+            caption?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'shaderCode';
+          }
+        | {
+            type?: ('single' | 'split') | null;
+            primaryMedia: number | Media;
+            secondaryMedia?: (number | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mediaDisplay';
+          }
+        | {
+            formula?: string | null;
+            explanation?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mathFormula';
+          }
+        | {
+            type?: ('note' | 'warning' | 'perf') | null;
+            message: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'callout';
+          }
+      )[]
+    | null;
+  slug?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -302,9 +343,55 @@ export interface PayloadMigration {
 export interface ShadersSelect<T extends boolean = true> {
   title?: T;
   unityVersion?: T;
-  shaderCode?: T;
+  publishedDate?: T;
   thumbnail?: T;
-  content?: T;
+  layout?:
+    | T
+    | {
+        textContent?:
+          | T
+          | {
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        shaderCode?:
+          | T
+          | {
+              fileName?: T;
+              language?: T;
+              code?: T;
+              caption?: T;
+              id?: T;
+              blockName?: T;
+            };
+        mediaDisplay?:
+          | T
+          | {
+              type?: T;
+              primaryMedia?: T;
+              secondaryMedia?: T;
+              id?: T;
+              blockName?: T;
+            };
+        mathFormula?:
+          | T
+          | {
+              formula?: T;
+              explanation?: T;
+              id?: T;
+              blockName?: T;
+            };
+        callout?:
+          | T
+          | {
+              type?: T;
+              message?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }

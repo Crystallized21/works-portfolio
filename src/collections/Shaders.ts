@@ -1,37 +1,48 @@
 import { CollectionConfig } from 'payload'
+import { Callout, MathFormula, MediaDisplay, ShaderCode, TextContent } from './Blocks'
 
 export const Shaders: CollectionConfig = {
   slug: 'shaders',
   admin: {
     useAsTitle: 'title',
+    livePreview: {
+      url: ( { data } ) => `${process.env.NEXT_PUBLIC_SERVER_URL}/shaders/${data.slug}`,
+    },
   },
   fields: [
+    { name: 'title', type: 'text', required: true },
     {
-      name: 'title',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'unityVersion',
-      type: 'select',
-      options: ['Unity 6', 'URP', 'HDRP', 'Built-in'],
-    },
-    {
-      name: 'shaderCode',
-      type: 'code',
-      admin: {
-        language: 'glsl',
-      },
+      type: 'row',
+      fields: [
+        {
+          name: 'unityVersion',
+          type: 'select',
+          options: ['Unity 6', 'URP', 'HDRP']
+        },
+        {
+          name: 'publishedDate',
+          type: 'date',
+        },
+      ],
     },
     {
       name: 'thumbnail',
       type: 'upload',
       relationTo: 'media',
-      required: true,
+      required: true
     },
     {
-      name: 'content',
-      type: 'richText', // or maybe just use blocks
+      name: 'layout',
+      type: 'blocks',
+      blocks: [TextContent, ShaderCode, MediaDisplay, MathFormula, Callout],
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      admin: { position: 'sidebar' },
+      hooks: {
+        beforeValidate: [( { value, data } ) => value || data?.title?.toLowerCase().replace(/ /g, '-')],
+      },
     },
   ],
 }
