@@ -4,7 +4,7 @@ export const BlogButton = () => {
   return (
     <AnimatedButton
       gridSize={32}
-      darkColor={"rgb(0 120 32 / 0.68)"}
+      darkColor={"#00630c"}
       lightColor={"#00ff15"}
     >
       BLOG
