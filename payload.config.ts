@@ -1,12 +1,17 @@
 import sharp from 'sharp'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { s3Storage } from '@payloadcms/storage-s3'
 
 import { buildConfig } from 'payload'
 import { Shaders } from "@/collections/Shaders";
 import { Media } from "@/collections/Media";
 
 export default buildConfig({
+  collections: [
+    Shaders,
+    Media,
+  ],
   admin: {
     livePreview: {
       url: "http://localhost:3000",
@@ -15,21 +20,28 @@ export default buildConfig({
       ]
     }
   },
-
-  // If you'd like to use Rich Text, pass your editor here
-  editor: lexicalEditor(),
-
-  // Define and configure your collections in this array
-  collections: [
-    Shaders,
-    Media,
+  plugins: [
+    s3Storage({
+      collections: {
+        media: true
+      },
+      bucket: process.env.S3_BUCKET || '',
+      config: {
+        endpoint: process.env.S3_ENDPOINT,
+        region: process.env.S3_REGION,
+        credentials: {
+          accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+          secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
+        },
+        forcePathStyle: true,
+      },
+    })
   ],
 
-  // Your Payload secret - should be a complex and secure string, unguessable
+  editor: lexicalEditor(),
+
   secret: process.env.PAYLOAD_SECRET || '',
 
-  // Whichever Database Adapter you're using should go here
-  // Mongoose is shown as an example, but you can also use Postgres
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
