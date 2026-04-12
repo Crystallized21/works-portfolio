@@ -1,4 +1,4 @@
-import HeaderText from "@/components/HeaderText";
+import TextLogo from "@/components/TextLogo";
 import Link from "next/link";
 import { ShaderButton } from "@/components/common/buttons/ShaderButton";
 import { VisualEffectsButton } from "@/components/common/buttons/VisualEffectsButton";
@@ -7,7 +7,7 @@ import { BlogButton } from "@/components/common/buttons/BlogButton";
 export const NavigationBar = () => {
   return (
     <div className="flex flex-row items-center gap-4 mb-4 justify-between">
-      <HeaderText/>
+      <TextLogo/>
 
       <span
         aria-hidden="true"

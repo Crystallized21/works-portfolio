@@ -1,7 +1,7 @@
 import styles from "./HeaderText.module.css";
 import Link from "next/link";
 
-export default function HeaderText() {
+export default function TextLogo() {
   return (
     <div className="text-[1px]">
       <Link href="/">
