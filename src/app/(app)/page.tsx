@@ -2,9 +2,8 @@ import HeaderText from "@/components/HeaderText";
 
 export default function Home() {
   return (
-    <div className="flex m-auto">
+    <div className="flex flex-1 items-start ml-8">
       <HeaderText/>
-      <h1 className="text-3xl">Welcome to my creative learning side.</h1>
     </div>
   );
 }
