@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { RecentPostsCards } from "@/components/posts/RecentPostCards";
+import { RecentPosts } from "@/components/posts/recentPosts/RecentPosts";
 
 export default function Home() {
   return (
@@ -18,7 +18,7 @@ export default function Home() {
       <h1 className="text-4xl font-bold">Recent Posts</h1>
       
       <Suspense>
-        <RecentPostsCards/>
+        <RecentPosts/>
       </Suspense>
       {/* payload stuff here */}
     </div>
