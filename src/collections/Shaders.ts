@@ -3,6 +3,9 @@ import { Callout, MathFormula, MediaDisplay, ShaderCode, TextContent } from './B
 
 export const Shaders: CollectionConfig = {
   slug: 'shaders',
+  access: {
+    read: () => true,
+  },
   admin: {
     useAsTitle: 'title',
     livePreview: {

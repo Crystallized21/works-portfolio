@@ -3,6 +3,9 @@ import { Callout, MathFormula, MediaDisplay, ShaderCode, TextContent } from './B
 
 export const VisualEffects: CollectionConfig = {
   slug: 'visualEffects',
+  access: {
+    read: () => true,
+  },
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'visualEffectType'],
