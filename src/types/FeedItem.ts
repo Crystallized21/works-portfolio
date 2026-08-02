@@ -1,6 +1,6 @@
 ﻿export type FeedItem = {
   id: string | number;
-  kind: 'shader' | 'visualEffect';
+  kind: 'shader' | 'visualEffect' | 'post';
   title: string;
   href: string;
   date: string;

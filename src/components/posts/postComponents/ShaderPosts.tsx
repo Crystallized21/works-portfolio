@@ -1,4 +1,4 @@
-﻿import { getShaderPosts } from "@/lib/posts/posts";
+﻿import { getShaderPosts } from "@/lib/posts/shaders";
 import { PostGrid } from "@/components/posts/PostGrid";
 
 export async function ShaderPosts() {
