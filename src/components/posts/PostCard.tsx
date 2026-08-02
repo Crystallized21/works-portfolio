@@ -25,9 +25,9 @@ export function PostCard( { item }: { item: FeedItem } ) {
         )}
       </div>
 
-      <p className="mb-2 text-[10px] uppercase tracking-widest opacity-50">
-        {item.kind === 'shader' ? 'Shader' : 'VFX'} • {formatDate(item.date)}
-      </p>
+      {/*<p className="mb-2 text-[10px] uppercase tracking-widest opacity-50">*/}
+      {/*  {item.kind === 'shader' ? 'Shader' : 'VFX'} • {formatDate(item.date)}*/}
+      {/*</p>*/}
       <h3 className="text-lg font-medium leading-tight">{item.title}</h3>
     </Link>
   );
