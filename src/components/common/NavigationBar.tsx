@@ -1,8 +1,4 @@
 import TextLogo from "@/components/TextLogo";
-import Link from "next/link";
-import { ShaderButton } from "@/components/common/buttons/ShaderButton";
-import { VisualEffectsButton } from "@/components/common/buttons/VisualEffectsButton";
-import { BlogButton } from "@/components/common/buttons/BlogButton";
 
 export const NavigationBar = () => {
   return (
@@ -15,18 +11,6 @@ export const NavigationBar = () => {
       >
         /
       </span>
-
-      <div className="pt-2 flex items-center gap-2">
-        <Link href="/shaders">
-          <ShaderButton/>
-        </Link>
-        <Link href="/visualEffects">
-          <VisualEffectsButton/>
-        </Link>
-        <Link href="/blog">
-          <BlogButton/>
-        </Link>
-      </div>
     </div>
   );
 };
