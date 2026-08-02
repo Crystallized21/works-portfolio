@@ -2,6 +2,7 @@
 import { getPayload } from 'payload';
 import { FeedItem } from "@/types/FeedItem";
 import { mapDocToFeedItem } from './types';
+import { VisualEffect } from "../../../payload-types";
 
 async function getVisualEffectItems(limit = 10): Promise<FeedItem[]> {
   const payload = await getPayload({ config });
@@ -26,6 +27,17 @@ async function getVisualEffectItems(limit = 10): Promise<FeedItem[]> {
 
 export async function getVisualEffectPosts(limit = 10): Promise<FeedItem[]> {
   return getVisualEffectItems(limit);
+}
+
+export async function getVisualEffectBySlug(slug: string): Promise<VisualEffect | null> {
+  const payload = await getPayload({ config });
+  const res = await payload.find({
+    collection: 'visualEffects',
+    where: { slug: { equals: slug } },
+    depth: 2,
+    limit: 1,
+  });
+  return res.docs[0] ?? null;
 }
 
 export { getVisualEffectItems };
