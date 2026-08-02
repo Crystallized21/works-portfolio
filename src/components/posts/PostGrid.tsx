@@ -1,4 +1,4 @@
-﻿import { PostCard } from "@/components/common/PostCard";
+﻿import { PostCard } from "@/components/posts/PostCard";
 import { FeedItem } from "@/types/FeedItem";
 
 interface PostGridProps {
