@@ -1,5 +1,5 @@
 import { CollectionConfig } from 'payload'
-import { Callout, MathFormula, MediaDisplay, ShaderCode, TextContent } from './Blocks'
+import { Callout, Divider, Formula, MediaDisplay, Quote, TextContent, CodeBlock } from './Blocks';
 
 export const VisualEffects: CollectionConfig = {
   slug: 'visualEffects',
@@ -70,7 +70,7 @@ export const VisualEffects: CollectionConfig = {
     {
       name: 'layout',
       type: 'blocks',
-      blocks: [TextContent, ShaderCode, MediaDisplay, MathFormula, Callout],
+      blocks: [TextContent, CodeBlock, MediaDisplay, Formula, Callout, Quote, Divider],
     },
     {
       name: 'slug',

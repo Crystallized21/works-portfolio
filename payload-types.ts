@@ -161,12 +161,27 @@ export interface Shader {
           }
         | {
             fileName?: string | null;
-            language: 'glsl' | 'hlsl' | 'csharp' | 'cpp' | 'javascript' | 'typescript' | 'wgsl' | 'text';
+            language:
+              | 'text'
+              | 'glsl'
+              | 'hlsl'
+              | 'wgsl'
+              | 'javascript'
+              | 'typescript'
+              | 'python'
+              | 'csharp'
+              | 'cpp'
+              | 'rust'
+              | 'go'
+              | 'bash'
+              | 'json'
+              | 'html'
+              | 'css';
             code?: string | null;
             caption?: string | null;
             id?: string | null;
             blockName?: string | null;
-            blockType: 'shaderCode';
+            blockType: 'codeBlock';
           }
         | {
             type?: ('single' | 'split') | null;
@@ -181,7 +196,7 @@ export interface Shader {
             explanation?: string | null;
             id?: string | null;
             blockName?: string | null;
-            blockType: 'mathFormula';
+            blockType: 'formula';
           }
         | {
             type?: ('note' | 'warning' | 'perf') | null;
@@ -189,6 +204,21 @@ export interface Shader {
             id?: string | null;
             blockName?: string | null;
             blockType: 'callout';
+          }
+        | {
+            text: string;
+            /**
+             * Optional — who said it, or the source.
+             */
+            attribution?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'divider';
           }
       )[]
     | null;
@@ -284,12 +314,27 @@ export interface VisualEffect {
           }
         | {
             fileName?: string | null;
-            language: 'glsl' | 'hlsl' | 'csharp' | 'cpp' | 'javascript' | 'typescript' | 'wgsl' | 'text';
+            language:
+              | 'text'
+              | 'glsl'
+              | 'hlsl'
+              | 'wgsl'
+              | 'javascript'
+              | 'typescript'
+              | 'python'
+              | 'csharp'
+              | 'cpp'
+              | 'rust'
+              | 'go'
+              | 'bash'
+              | 'json'
+              | 'html'
+              | 'css';
             code?: string | null;
             caption?: string | null;
             id?: string | null;
             blockName?: string | null;
-            blockType: 'shaderCode';
+            blockType: 'codeBlock';
           }
         | {
             type?: ('single' | 'split') | null;
@@ -304,7 +349,7 @@ export interface VisualEffect {
             explanation?: string | null;
             id?: string | null;
             blockName?: string | null;
-            blockType: 'mathFormula';
+            blockType: 'formula';
           }
         | {
             type?: ('note' | 'warning' | 'perf') | null;
@@ -312,6 +357,21 @@ export interface VisualEffect {
             id?: string | null;
             blockName?: string | null;
             blockType: 'callout';
+          }
+        | {
+            text: string;
+            /**
+             * Optional — who said it, or the source.
+             */
+            attribution?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'divider';
           }
       )[]
     | null;
@@ -359,12 +419,27 @@ export interface Post {
           }
         | {
             fileName?: string | null;
-            language: 'glsl' | 'hlsl' | 'csharp' | 'cpp' | 'javascript' | 'typescript' | 'wgsl' | 'text';
+            language:
+              | 'text'
+              | 'glsl'
+              | 'hlsl'
+              | 'wgsl'
+              | 'javascript'
+              | 'typescript'
+              | 'python'
+              | 'csharp'
+              | 'cpp'
+              | 'rust'
+              | 'go'
+              | 'bash'
+              | 'json'
+              | 'html'
+              | 'css';
             code?: string | null;
             caption?: string | null;
             id?: string | null;
             blockName?: string | null;
-            blockType: 'shaderCode';
+            blockType: 'codeBlock';
           }
         | {
             type?: ('single' | 'split') | null;
@@ -379,7 +454,7 @@ export interface Post {
             explanation?: string | null;
             id?: string | null;
             blockName?: string | null;
-            blockType: 'mathFormula';
+            blockType: 'formula';
           }
         | {
             type?: ('note' | 'warning' | 'perf') | null;
@@ -387,6 +462,21 @@ export interface Post {
             id?: string | null;
             blockName?: string | null;
             blockType: 'callout';
+          }
+        | {
+            text: string;
+            /**
+             * Optional — who said it, or the source.
+             */
+            attribution?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'divider';
           }
       )[]
     | null;
@@ -525,7 +615,7 @@ export interface ShadersSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        shaderCode?:
+        codeBlock?:
           | T
           | {
               fileName?: T;
@@ -544,7 +634,7 @@ export interface ShadersSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        mathFormula?:
+        formula?:
           | T
           | {
               formula?: T;
@@ -557,6 +647,20 @@ export interface ShadersSelect<T extends boolean = true> {
           | {
               type?: T;
               message?: T;
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              text?: T;
+              attribution?: T;
+              id?: T;
+              blockName?: T;
+            };
+        divider?:
+          | T
+          | {
               id?: T;
               blockName?: T;
             };
@@ -587,7 +691,7 @@ export interface VisualEffectsSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        shaderCode?:
+        codeBlock?:
           | T
           | {
               fileName?: T;
@@ -606,7 +710,7 @@ export interface VisualEffectsSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        mathFormula?:
+        formula?:
           | T
           | {
               formula?: T;
@@ -619,6 +723,20 @@ export interface VisualEffectsSelect<T extends boolean = true> {
           | {
               type?: T;
               message?: T;
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              text?: T;
+              attribution?: T;
+              id?: T;
+              blockName?: T;
+            };
+        divider?:
+          | T
+          | {
               id?: T;
               blockName?: T;
             };
@@ -698,7 +816,7 @@ export interface PostsSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        shaderCode?:
+        codeBlock?:
           | T
           | {
               fileName?: T;
@@ -717,7 +835,7 @@ export interface PostsSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        mathFormula?:
+        formula?:
           | T
           | {
               formula?: T;
@@ -730,6 +848,20 @@ export interface PostsSelect<T extends boolean = true> {
           | {
               type?: T;
               message?: T;
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              text?: T;
+              attribution?: T;
+              id?: T;
+              blockName?: T;
+            };
+        divider?:
+          | T
+          | {
               id?: T;
               blockName?: T;
             };

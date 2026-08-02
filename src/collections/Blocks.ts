@@ -11,8 +11,8 @@ export const TextContent: Block = {
   ],
 }
 
-export const ShaderCode: Block = {
-  slug: 'shaderCode',
+export const CodeBlock: Block = {
+  slug: 'codeBlock',
   fields: [
     {
       name: 'fileName',
@@ -22,23 +22,29 @@ export const ShaderCode: Block = {
       name: 'language',
       type: 'select',
       required: true,
-      defaultValue: 'glsl',
+      defaultValue: 'text',
       options: [
+        { label: 'Plain Text', value: 'text' },
         { label: 'GLSL', value: 'glsl' },
         { label: 'HLSL', value: 'hlsl' },
-        { label: 'C#' , value: 'csharp' },
-        { label: 'C++' , value: 'cpp' },
+        { label: 'WGSL', value: 'wgsl' },
         { label: 'JavaScript', value: 'javascript' },
         { label: 'TypeScript', value: 'typescript' },
-        { label: 'WGSL', value: 'wgsl' },
-        { label: 'Plain Text', value: 'text' },
+        { label: 'Python', value: 'python' },
+        { label: 'C#', value: 'csharp' },
+        { label: 'C++', value: 'cpp' },
+        { label: 'Rust', value: 'rust' },
+        { label: 'Go', value: 'go' },
+        { label: 'Bash', value: 'bash' },
+        { label: 'JSON', value: 'json' },
+        { label: 'HTML', value: 'html' },
+        { label: 'CSS', value: 'css' },
       ],
     },
     {
       name: 'code',
       type: 'code',
-      // fallback
-      admin: { language: 'glsl' },
+      admin: { language: 'text' },
     },
     {
       name: 'caption',
@@ -47,7 +53,6 @@ export const ShaderCode: Block = {
   ],
 }
 
-
 export const MediaDisplay: Block = {
   slug: 'mediaDisplay',
   fields: [
@@ -55,14 +60,8 @@ export const MediaDisplay: Block = {
       name: 'type',
       type: 'select',
       options: [
-        {
-          label: 'Single',
-          value: 'single'
-        },
-        {
-          label: 'Side-by-Side',
-          value: 'split'
-        },
+        { label: 'Single', value: 'single' },
+        { label: 'Side-by-Side', value: 'split' },
       ],
       defaultValue: 'single',
     },
@@ -81,8 +80,8 @@ export const MediaDisplay: Block = {
   ],
 }
 
-export const MathFormula: Block = {
-  slug: 'mathFormula',
+export const Formula: Block = {
+  slug: 'formula',
   fields: [
     {
       name: 'formula',
@@ -102,18 +101,9 @@ export const Callout: Block = {
       name: 'type',
       type: 'select',
       options: [
-        {
-          label: 'Note',
-          value: 'note'
-        },
-        {
-          label: 'Warning',
-          value: 'warning'
-        },
-        {
-          label: 'Optimization',
-          value: 'perf'
-        },
+        { label: 'Note', value: 'note' },
+        { label: 'Warning', value: 'warning' },
+        { label: 'Performance', value: 'perf' },
       ],
       defaultValue: 'note',
     },
@@ -123,4 +113,27 @@ export const Callout: Block = {
       required: true
     },
   ],
+}
+
+export const Quote: Block = {
+  slug: 'quote',
+  fields: [
+    {
+      name: 'text',
+      type: 'textarea',
+      required: true,
+    },
+    {
+      name: 'attribution',
+      type: 'text',
+      admin: {
+        description: 'Optional — who said it, or the source.',
+      },
+    },
+  ],
+}
+
+export const Divider: Block = {
+  slug: 'divider',
+  fields: [],
 }
