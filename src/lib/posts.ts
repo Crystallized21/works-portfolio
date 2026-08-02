@@ -1,16 +1,7 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { asMedia } from '@/lib/utils';
-
-export type FeedItem = {
-  id: string | number;
-  kind: 'shader' | 'visualEffect';
-  title: string;
-  href: string;
-  date: string;
-  imageUrl: string | null;
-  imageAlt: string;
-};
+import { FeedItem } from "@/types/FeedItem";
 
 export async function getRecentPosts(): Promise<FeedItem[]> {
   const payload = await getPayload({ config });
