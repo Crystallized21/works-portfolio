@@ -3,25 +3,17 @@ import { getPayload } from 'payload';
 import { asMedia } from '@/lib/utils';
 import { FeedItem } from "@/types/FeedItem";
 
-export async function getRecentPosts(): Promise<FeedItem[]> {
+async function getShaderItems(limit = 10): Promise<FeedItem[]> {
   const payload = await getPayload({ config });
 
-  const [shaderRes, vfxRes] = await Promise.all([
-    payload.find({
-      collection: 'shaders',
-      limit: 10,
-      sort: '-publishedDate',
-      depth: 1
-    }),
-    payload.find({
-      collection: 'visualEffects',
-      limit: 10,
-      sort: '-createdAt',
-      depth: 1
-    }),
-  ]);
+  const res = await payload.find({
+    collection: 'shaders',
+    limit,
+    sort: '-publishedDate',
+    depth: 1,
+  });
 
-  const shaderItems: FeedItem[] = shaderRes.docs.map(( doc ) => {
+  return res.docs.map((doc) => {
     const media = asMedia(doc.thumbnail);
     return {
       id: doc.id,
@@ -33,8 +25,19 @@ export async function getRecentPosts(): Promise<FeedItem[]> {
       imageAlt: media?.alt ?? doc.title,
     };
   });
+}
 
-  const vfxItems: FeedItem[] = vfxRes.docs.map(( doc ) => {
+async function getVisualEffectItems(limit = 10): Promise<FeedItem[]> {
+  const payload = await getPayload({ config });
+
+  const res = await payload.find({
+    collection: 'visualEffects',
+    limit,
+    sort: '-createdAt',
+    depth: 1,
+  });
+
+  return res.docs.map((doc) => {
     const media = asMedia(doc.heroLoop);
     return {
       id: doc.id,
@@ -46,8 +49,19 @@ export async function getRecentPosts(): Promise<FeedItem[]> {
       imageAlt: media?.alt ?? doc.name,
     };
   });
+}
+
+export async function getRecentPosts(): Promise<FeedItem[]> {
+  const [shaderItems, vfxItems] = await Promise.all([
+    getShaderItems(),
+    getVisualEffectItems(),
+  ]);
 
   return [...shaderItems, ...vfxItems].sort(
     ( a, b ) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
+}
+
+export async function getShaderPosts(limit = 10): Promise<FeedItem[]> {
+  return getShaderItems(limit);
 }
