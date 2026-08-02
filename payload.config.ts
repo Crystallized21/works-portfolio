@@ -7,18 +7,21 @@ import { buildConfig } from 'payload'
 import { Shaders } from "@/collections/Shaders";
 import { Media } from "@/collections/Media";
 import { VisualEffects } from "@/collections/VisualEffects";
+import { Posts } from "@/collections/Posts";
 
 export default buildConfig({
   collections: [
     Shaders,
     VisualEffects,
     Media,
+    Posts,
   ],
   admin: {
     livePreview: {
       url: "http://localhost:3000",
       collections: [
-        'shaders'
+        'posts',
+        'shaders',
       ]
     }
   },
