@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { RecentPosts } from "@/components/posts/recentPosts/RecentPosts";
+import { RecentPosts } from "@/components/posts/postComponents/RecentPosts";
 
 export default function Home() {
   return (

@@ -1,5 +1,5 @@
 ﻿import { Suspense } from "react";
-import { ShaderPosts } from "@/components/posts/recentPosts/ShaderPosts";
+import { ShaderPosts } from "@/components/posts/postComponents/ShaderPosts";
 
 export default function ShaderPage() {
   return (

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { formatDate } from '@/lib/utils';
-import { FeedItem } from "@/lib/posts";
+import { FeedItem } from "@/types/FeedItem";
 import Image from "next/image";
 
 export function PostCard( { item }: { item: FeedItem } ) {
