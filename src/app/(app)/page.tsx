@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <div className="flex flex-1 flex-col items-start ml-8">
       <p className="text-lg mb-4">
-        Welcome to my area of learning. You can think of this as a "blog" documentating my learning on shaders, VFX or
+        Welcome to my area of learning. You can think of this as a &#34;blog&#34; documentating my learning on shaders, VFX or
         whatever technical artist things related.
         <br/>
         Games, and especially game development still holds a special place in my heart. Which is why I am trying my best
