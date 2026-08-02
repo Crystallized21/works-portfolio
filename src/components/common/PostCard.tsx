@@ -7,9 +7,9 @@ export function PostCard( { item }: { item: FeedItem } ) {
   return (
     <Link
       href={item.href}
-      className="group rounded-lg border border-white/10 p-4 transition hover:border-white/30 hover:bg-white/5"
+      className="group border border-white/10 p-4 transition hover:border-white/30 hover:bg-white/5"
     >
-      <div className="mb-3 overflow-hidden rounded-md bg-white/5 aspect-video relative">
+      <div className="mb-3 h-50 overflow-hidden bg-white/5 aspect-video relative">
         {item.imageUrl ? (
           <Image
             src={item.imageUrl}
